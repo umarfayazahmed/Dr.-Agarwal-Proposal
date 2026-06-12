@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKC × Dr. Agarwal's Eye Hospital - Internal Audit Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F2A6B;
+    --ink-2:#143075;
+    --panel:#1C3A82;
+    --paper:#F1F0ED;
+    --paper-2:#E7E5DF;
+    --line:#DAD8D1;
+    --line-dark:#2C467F;
+    --accent:#F2BE2C;
+    --accent-soft:#FBF1D2;
+    --gold-ink:#8A6500;
+    --teal:#1E40AF;
+    --teal-soft:#E4E8FB;
+    --gold:#16307A;
+    --muted:#5A6377;
+    --muted-light:#9AA0AE;
+    --r:18px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Hanken Grotesk',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif;line-height:1.04;letter-spacing:-.02em;font-weight:700}
+  .mono{font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+
+  /* NAV */
+  .nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(20,22,27,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:0 26px;
+    display:flex;align-items:center;justify-content:space-between;height:66px;
+  }
+  .brand{display:flex;flex-direction:column;justify-content:center;line-height:1}
+  .brand .pkc{font-family:'Poppins';font-weight:800;font-size:23px;color:#fff;letter-spacing:.05em;display:inline-block;padding-bottom:3px;border-bottom:2.5px solid var(--accent);width:max-content}
+  .brand .tag{font-family:'JetBrains Mono';font-weight:500;font-size:8.5px;color:var(--accent);letter-spacing:.16em;text-transform:uppercase;margin-top:5px}
+  .tabs{display:flex;gap:2px}
+  .tab-btn{
+    font-family:'Hanken Grotesk';font-weight:600;font-size:12.5px;
+    color:var(--muted-light);background:none;border:none;cursor:pointer;
+    padding:9px 12px;border-radius:9px;transition:.2s;white-space:nowrap;
+  }
+  .tab-btn:hover{color:var(--paper)}
+  .tab-btn.active{color:var(--ink);background:var(--accent)}
+  .nav-tag{font-family:'JetBrains Mono';font-size:10.5px;color:var(--muted-light);letter-spacing:.08em;text-transform:uppercase}
+  .menu-toggle{display:none;background:none;border:1px solid var(--line-dark);border-radius:9px;color:var(--paper);font-size:13px;padding:7px 12px;cursor:pointer;font-weight:600}
+
+  /* LAYOUT */
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .5s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  section{padding:64px 0}
+  .eyebrow{font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--accent)}
+  .lede{font-size:19px;color:var(--muted);max-width:680px;margin-top:18px}
+
+  .stagger>*{opacity:0;animation:rise .6s ease forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .stagger>*{transform:translateY(18px)}
+  .d1{animation-delay:.05s}.d2{animation-delay:.13s}.d3{animation-delay:.21s}.d4{animation-delay:.29s}.d5{animation-delay:.37s}.d6{animation-delay:.45s}
+
+  /* HERO */
+  .hero{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;padding:88px 0 84px}
+  .hero::before{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(680px 420px at 86% -8%, rgba(242,190,44,.20), transparent 60%),
+      radial-gradient(560px 420px at 4% 112%, rgba(46,86,200,.30), transparent 60%);
+  }
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(44px,8vw,92px);font-weight:800;letter-spacing:-.035em}
+  .hero .em {color:var(--accent);font-style:normal}
+  .hero .sub{font-size:20px;color:#C9CCD6;max-width:620px;margin-top:26px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:40px}
+  .hero-meta div{border-left:2px solid var(--accent);padding-left:14px}
+  .hero-meta .k{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-light)}
+  .hero-meta .v{font-family:'Poppins';font-weight:600;font-size:16px;color:var(--paper);margin-top:3px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:7px 15px;border-radius:100px;font-size:12.5px;font-weight:600;color:#E7E9EE;margin-bottom:26px}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+
+  /* STATS */
+  .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:8px}
+  .stat{background:var(--paper);padding:28px 24px}
+  .stat .n{font-family:'Poppins';font-weight:800;font-size:38px;letter-spacing:-.03em;color:var(--ink)}
+  .stat .n span{color:var(--gold-ink)}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4}
+
+  /* GENERIC CARDS */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px}
+  .card-dark{background:var(--ink-2);color:var(--paper);border-radius:var(--r);padding:34px}
+  .num-badge{font-family:'JetBrains Mono';font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.05em}
+  h2.big{font-size:clamp(30px,4.6vw,48px);font-weight:800}
+  h3.mid{font-size:23px;margin-bottom:10px}
+
+  /* SERVICE CARDS */
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:8px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;border-top:3px solid var(--accent)}
+  .svc:nth-child(2){border-top-color:var(--teal)}
+  .svc:nth-child(3){border-top-color:var(--gold)}
+  .svc:nth-child(4){border-top-color:var(--accent)}
+  .svc:nth-child(5){border-top-color:var(--teal)}
+  .svc:nth-child(6){border-top-color:var(--gold)}
+  .svc h4{font-size:16px;margin-bottom:8px}
+  .svc ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .svc li{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+  .svc li::before{content:"";flex-shrink:0;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:7px}
+  .svc:nth-child(2) li::before,.svc:nth-child(5) li::before{background:var(--teal)}
+  .svc:nth-child(3) li::before,.svc:nth-child(6) li::before{background:var(--ink)}
+
+  /* TEAM GRID */
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+  .tmember{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+  .tmember .role{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:8px}
+  .tmember h4{font-size:17px;margin-bottom:6px}
+  .tmember p{font-size:13px;color:var(--muted)}
+
+  .experts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+  .expert{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .expert .domain{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);font-weight:700;margin-bottom:4px}
+  .expert h5{font-size:14px;font-family:'Poppins';font-weight:600;color:var(--ink)}
+
+  /* CLIENT SECTION */
+  .client-hero{background:var(--ink-2);border-radius:24px;padding:48px 50px;color:var(--paper);position:relative;overflow:hidden;margin-top:10px}
+  .client-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 380px at 90% 0%, rgba(242,190,44,.15), transparent 60%)}
+  .client-hero>*{position:relative}
+  .client-hero .big-stat{font-family:'Poppins';font-weight:800;font-size:72px;color:var(--accent);letter-spacing:-.04em;line-height:1}
+  .client-hero .big-label{font-size:15px;color:#A0A8C0;margin-top:4px}
+  .client-hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}
+  .cstat{border-left:2px solid rgba(242,190,44,.35);padding-left:16px}
+  .cstat .n{font-family:'Poppins';font-weight:700;font-size:28px;color:var(--accent);letter-spacing:-.02em}
+  .cstat .l{font-size:12.5px;color:#A0A8C0;margin-top:4px}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+  .pillar{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+  .pillar .badge{display:inline-block;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink);background:var(--accent-soft);padding:4px 10px;border-radius:100px;margin-bottom:12px}
+  .pillar h4{font-size:17px;margin-bottom:8px}
+  .pillar p{font-size:13.5px;color:var(--muted)}
+
+  .testimonials{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .tcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 30px;position:relative}
+  .tcard::before{content:"\201C";position:absolute;top:14px;right:20px;font-size:72px;font-family:'Poppins';color:var(--accent-soft);line-height:1}
+  .tcard p{font-size:14.5px;color:var(--ink);font-weight:500;line-height:1.65;position:relative}
+  .tcard .cite{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .tcard .cite strong{font-size:14px;color:var(--ink);font-family:'Poppins';font-weight:600}
+  .tcard .cite span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+
+  /* AUDIT FRAMEWORK */
+  .framework-steps{display:flex;flex-direction:column;gap:0;margin-top:8px}
+  .fstep{display:grid;grid-template-columns:56px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .fstep:last-child{border-bottom:none}
+  .fstep .num{font-family:'Poppins';font-weight:800;font-size:28px;color:var(--accent);line-height:1;flex-shrink:0}
+  .fstep h4{font-size:18px;margin-bottom:6px}
+  .fstep p{font-size:14px;color:var(--muted)}
+
+  .step1-detail{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+  .s1card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;border-top:3px solid var(--accent)}
+  .s1card:nth-child(2){border-top-color:var(--teal)}
+  .s1card:nth-child(3){border-top-color:var(--ink)}
+  .s1card h4{font-size:16px;margin-bottom:12px}
+  .s1card ol{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .s1card ol li{font-size:13px;color:var(--muted);display:grid;grid-template-columns:20px 1fr;gap:6px}
+  .s1card ol li .n{font-family:'JetBrains Mono';font-weight:700;font-size:11px;color:var(--gold-ink)}
+  .s1card .outcome{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--gold-ink);font-weight:600;font-family:'JetBrains Mono';letter-spacing:.04em}
+
+  /* STEP1 FLOW */
+  .step1-flow{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .s1flow-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;border-top:3px solid var(--accent)}
+  .s1flow-card-wide{border-top-color:var(--teal)}
+  .s1flow-card h4{font-size:16px;margin-bottom:16px;color:var(--ink)}
+  .s1flow{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .s1flow-node{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--ink);text-align:center}
+  .s1flow-node span{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:3px;line-height:1.4}
+  .s1fn-start{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+  .s1fn-end{background:var(--accent-soft);border-color:var(--accent);color:var(--gold-ink)}
+  .s1fn-merged{margin-top:0}
+  .s1flow-arr{text-align:center;font-size:18px;color:var(--gold-ink);font-weight:700;line-height:1.6}
+  .s1flow-card .outcome{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--gold-ink);font-weight:600;font-family:'JetBrains Mono';letter-spacing:.04em}
+  .s1fc-outcomes{display:flex;gap:12px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+  .s1fc-outcomes .outcome{border-top:none;padding-top:0;margin-top:0}
+  .s1flow-combined{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:start}
+  .s1fc-col{display:flex;flex-direction:column}
+  .s1fc-label{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--gold-ink);margin-bottom:10px;text-align:center}
+  .s1fc-merge{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;padding-top:28px}
+  .s1fc-merge-line{width:2px;height:60px;background:var(--line)}
+  .s1fc-merge-arrow{font-size:18px;color:var(--gold-ink);font-weight:700;margin-top:6px}
+  .s1fc-merge-bottom{margin-top:16px}
+  @media(max-width:960px){
+    .step1-flow{grid-template-columns:1fr}
+    .s1flow-combined{grid-template-columns:1fr;gap:8px}
+    .s1fc-merge{display:none}
+  }
+
+  /* AUDIT FLOW */
+  .audit-flow{display:flex;flex-direction:column;gap:0}
+  .af-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:stretch}
+  .af-row-reverse{direction:rtl}
+  .af-row-reverse .af-node,.af-row-reverse .af-arrow{direction:ltr}
+  .af-node{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+  .af-node-accent{border-top:3px solid var(--teal);background:#fff}
+  .af-node-gold{border-top:3px solid var(--accent);background:#fff}
+  .af-node .af-num{font-family:'Poppins';font-weight:800;font-size:22px;color:var(--accent);line-height:1}
+  .af-node h4{font-size:16px;margin-bottom:4px;color:var(--ink)}
+  .af-node p{font-size:13px;color:var(--muted);line-height:1.5}
+  .af-arrow{display:flex;align-items:center;justify-content:center;width:44px;font-size:22px;color:var(--gold-ink);font-weight:700;flex-shrink:0}
+  .af-connector-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;height:40px}
+  .af-spacer{}
+  .af-down{display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold-ink);font-weight:700}
+  @media(max-width:960px){
+    .af-row{grid-template-columns:1fr;gap:10px}
+    .af-arrow{width:100%;height:30px;transform:rotate(90deg)}
+    .af-connector-row{height:30px;grid-template-columns:1fr}
+    .af-spacer{display:none}
+    .af-row-reverse{direction:ltr}
+  }
+
+  /* SCOPE */
+  .scope-nav{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap}
+  .scope-tab{font-family:'Hanken Grotesk';font-weight:600;font-size:13px;padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:.2s;color:var(--ink)}
+  .scope-tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .scope-content{display:none}
+  .scope-content.active{display:block!important;opacity:1!important;transform:none!important;animation:fade .4s ease!important}
+
+  .scope-areas{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .sarea{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;border-left:4px solid var(--accent)}
+  .sarea:nth-child(even){border-left-color:var(--teal)}
+  .sarea h4{font-size:17px;margin-bottom:12px;color:var(--ink)}
+  .sarea ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .sarea li{font-size:13.5px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+  .sarea li::before{content:"";flex-shrink:0;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:7px}
+  .sarea:nth-child(even) li::before{background:var(--teal)}
+
+  /* WHY PKC */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+  .wcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+  .wcard .ic{width:44px;height:44px;border-radius:11px;background:var(--ink);display:grid;place-items:center;margin-bottom:16px}
+  .wcard .ic svg{width:22px;height:22px;stroke:var(--accent)}
+  .wcard h4{font-size:17px;margin-bottom:8px}
+  .wcard p{font-size:13.5px;color:var(--muted)}
+
+  .heat-map{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .heat-map table{width:100%;border-collapse:collapse}
+  .heat-map thead th{background:var(--ink);color:var(--paper);font-family:'Poppins';font-weight:600;font-size:13px;padding:14px 18px;text-align:left}
+  .heat-map thead th:first-child{width:30%}
+  .heat-map tbody td{padding:14px 18px;font-size:13.5px;border-bottom:1px solid var(--line);color:var(--ink)}
+  .heat-map tbody tr:last-child td{border-bottom:none;background:var(--paper-2);font-weight:700}
+  .heat-map .badge{display:inline-block;padding:3px 10px;border-radius:100px;font-family:'JetBrains Mono';font-size:11px;font-weight:700}
+  .badge-high{background:#FEE2E2;color:#991B1B}
+  .badge-med{background:#FEF3C7;color:#92400E}
+  .badge-low{background:#D1FAE5;color:#065F46}
+  .heat-map .total-cell{font-family:'JetBrains Mono';font-weight:700;font-size:13px;color:var(--ink)}
+
+  /* ENGAGEMENT */
+  .loop5{display:flex;gap:0;margin-top:14px;flex-wrap:wrap;align-items:stretch}
+  .loop5 .step5{flex:1;min-width:160px;background:#fff;border:1px solid var(--line);padding:22px 18px;position:relative}
+  .loop5 .step5:first-child{border-radius:14px 0 0 14px}
+  .loop5 .step5:last-child{border-radius:0 14px 14px 0}
+  .loop5 .step5 .s{font-family:'JetBrains Mono';font-size:10px;color:var(--gold-ink);font-weight:700;letter-spacing:.04em}
+  .loop5 .step5 .days{font-family:'JetBrains Mono';font-size:9px;color:var(--muted-light);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+  .loop5 .step5 h4{font-size:16px;margin:8px 0 6px}
+  .loop5 .step5 p{font-size:12.5px;color:var(--muted)}
+  .loop5 .step5::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--gold-ink);font-weight:700;z-index:3;background:var(--paper);width:24px;text-align:center}
+  .loop5 .step5:last-child::after{content:""}
+
+  .deliv{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
+  .deliv .d{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .deliv .d .ic{flex-shrink:0;width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-family:'Poppins';font-weight:800;font-size:17px}
+  .deliv .d h4{font-size:16px;margin-bottom:4px}
+  .deliv .d p{font-size:13px;color:var(--muted)}
+
+  .gov-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
+  .gov-side{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+  .gov-side h4{font-size:18px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .gov-side h4 .badge-tag{font-family:'JetBrains Mono';font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 9px;border-radius:100px}
+  .gov-side.pkc h4 .badge-tag{background:var(--accent-soft);color:var(--gold-ink)}
+  .gov-side.client h4 .badge-tag{background:var(--teal-soft);color:var(--teal)}
+  .gov-roles{display:flex;flex-direction:column;gap:12px}
+  .gov-role{display:flex;gap:12px;align-items:flex-start}
+  .gov-role .num{font-family:'JetBrains Mono';font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0;width:20px}
+  .gov-role h5{font-size:15px;font-family:'Poppins';font-weight:600;color:var(--ink);margin-bottom:3px}
+  .gov-role p{font-size:12.5px;color:var(--muted)}
+  
+  /* GOVERNANCE TABLES */
+  .gov-side{border-top:4px solid var(--accent)}
+  .gov-side.client{border-top-color:var(--teal)}
+
+  /* THANK YOU */
+  .thankyou-wrap{min-height:80vh;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+  .thankyou-wrap::before{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(700px 500px at 80% 20%, rgba(242,190,44,.18), transparent 60%),
+      radial-gradient(500px 400px at 10% 85%, rgba(46,86,200,.25), transparent 60%);
+  }
+  .thankyou-inner{position:relative;text-align:center;max-width:780px;margin:0 auto;padding:80px 26px}
+  .thankyou-inner .eyebrow-ty{font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:24px}
+  .thankyou-inner h1{font-size:clamp(52px,9vw,108px);font-weight:800;letter-spacing:-.04em;line-height:.95}
+  .thankyou-inner h1 .em{color:var(--accent)}
+  .thankyou-inner .sub{font-size:18px;color:#C9CCD6;max-width:540px;margin:28px auto 0}
+  .ty-contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+  .ty-contact{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:22px 24px;text-align:left}
+  .ty-contact .lbl{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-light);margin-bottom:8px}
+  .ty-contact .val{font-family:'Poppins';font-weight:600;font-size:16px;color:var(--paper)}
+  .ty-contact .val small{display:block;font-family:'Hanken Grotesk';font-weight:400;font-size:13px;color:#A0A8C0;margin-top:3px}
+  .ty-divider{width:48px;height:3px;background:var(--accent);border-radius:2px;margin:44px auto}
+
+  /* COMPARISON TABLE */
+  .cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+  .cmp th,.cmp td{padding:16px 18px;text-align:left;vertical-align:top;font-size:14px;border-bottom:1px solid var(--line)}
+  .cmp thead th{background:var(--ink);color:var(--paper);font-family:'Poppins';font-weight:600;font-size:14px;letter-spacing:-.01em}
+  .cmp thead th.pkc{background:var(--accent);color:var(--ink)}
+  .cmp thead th .small{display:block;font-family:'JetBrains Mono';font-weight:400;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(0,0,0,.5);margin-top:3px}
+  .cmp tbody tr:last-child td{border-bottom:none}
+  .cmp .dim{font-weight:700;color:var(--ink);width:22%;background:var(--paper-2);font-family:'Poppins';font-size:13.5px}
+  .cmp td.reg{color:var(--muted);width:39%}
+  .cmp td.pkc-td{color:var(--ink);width:39%;font-weight:500;background:#fff}
+  .cmp td.pkc-td strong{color:var(--gold-ink)}
+
+  footer{background:var(--ink);color:var(--muted-light);text-align:center;padding:26px;font-size:12px;font-family:'JetBrains Mono';letter-spacing:.04em;border-top:1px solid var(--line-dark)}
+
+  /* INVESTMENT TABLE */
+  .invest-section{padding:64px 0}
+  .invest-table-wrap{margin-top:32px;overflow-x:auto}
+  .invest-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+  .invest-table th,.invest-table td{padding:15px 20px;text-align:left;vertical-align:top;font-size:14px;border-bottom:1px solid var(--line)}
+  .invest-table thead tr:first-child th{background:var(--ink);color:var(--paper);font-family:'Poppins';font-weight:700;font-size:13.5px;letter-spacing:-.01em}
+  .invest-table thead tr.subhead th{background:var(--panel);color:var(--paper);font-family:'JetBrains Mono';font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:10px 20px}
+  .invest-table thead tr.subhead th:first-child{color:var(--accent)}
+  .invest-table tbody tr:last-child td{border-bottom:none}
+  .invest-table tbody tr:hover td{background:var(--paper)}
+  .invest-table .entity-cell{font-weight:700;color:var(--ink);background:var(--paper-2);font-family:'Poppins';font-size:13.5px;width:26%}
+  .invest-table .branch-type{font-weight:600;color:var(--ink);font-size:14px}
+  .invest-table .days-badge{display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);border:1px solid rgba(242,190,44,.4);border-radius:100px;padding:4px 13px;font-family:'JetBrains Mono';font-size:12px;font-weight:700;color:var(--gold-ink)}
+  .invest-table .days-badge.days-tbd{background:var(--teal-soft);border-color:rgba(30,64,175,.2);color:var(--teal)}
+  .invest-table .fee-cell{color:var(--muted);font-size:13.5px}
+  .invest-table .fee-cell strong{color:var(--ink);font-weight:600}
+  .invest-table .pay-cell{font-size:13px;color:var(--muted);line-height:1.6}
+  .invest-table .team-cell{font-size:13px;color:var(--muted);line-height:1.6}
+  .invest-table .team-cell strong{color:var(--ink);font-weight:600}
+  .invest-table .entity-group-row td{background:var(--ink);color:var(--paper);font-family:'Poppins';font-weight:700;font-size:13px;letter-spacing:.02em;padding:11px 20px;border-bottom:1px solid var(--line-dark)}
+  .invest-table .entity-group-row td .group-tag{display:inline-block;font-family:'JetBrains Mono';font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--accent);color:var(--ink);padding:2px 9px;border-radius:100px;margin-left:10px;vertical-align:middle}
+  .invest-note{margin-top:16px;font-size:13px;color:var(--muted);font-family:'JetBrains Mono';letter-spacing:.03em;display:flex;align-items:flex-start;gap:8px}
+  .invest-note::before{content:"*";color:var(--gold-ink);font-weight:700;flex-shrink:0}
+
+  /* SAMPLE CARDS */
+  .samples-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .sample-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:14px}
+  .sample-card-wide{grid-column:1/-1}
+  .sample-card-wide img{max-height:340px;object-fit:cover;object-position:top}.sample-card img{width:100%;height:auto;display:block;}
+  .sample-label{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--gold-ink)}
+  .sample-desc{font-size:13px;color:var(--muted);line-height:1.55}
+  @media(max-width:960px){.samples-grid{grid-template-columns:1fr 1fr}.sample-card-wide{grid-column:1/-1}}
+
+  .sec-head{max-width:760px;margin-bottom:38px}
+
+  @media(max-width:960px){
+    .svc-grid,.team-grid,.experts-grid,.why-grid,.step1-detail,.pillars,.ty-contacts,.gov-grid{grid-template-columns:1fr 1fr}
+    .statgrid,.client-hero-stats{grid-template-columns:1fr 1fr}
+    .scope-areas,.testimonials,.deliv{grid-template-columns:1fr}
+    .loop5 .step5::after{display:none}
+    .loop5 .step5{border-radius:14px!important;border:1px solid var(--line)}
+    .tabs{display:none;position:absolute;top:66px;left:0;right:0;background:var(--ink);flex-direction:column;padding:10px;border-bottom:1px solid var(--line-dark)}
+    .tabs.open{display:flex}
+    .tab-btn{text-align:left;font-size:15px;padding:13px 16px}
+    .menu-toggle{display:block}
+    .nav-tag{display:none}
+    .experts-grid{grid-template-columns:1fr 1fr}
+    .cmp,.cmp tbody,.cmp tr,.cmp td,.cmp thead{display:block;width:100%}
+    .cmp thead{display:none}
+    .cmp td{width:100%!important;border-bottom:1px solid var(--line)}
+    .cmp .dim{border-radius:0}
+    .cmp td.reg::before{content:"Regular IA - ";font-weight:700;color:var(--ink)}
+    .cmp td.pkc-td::before{content:"PKC - ";font-weight:700;color:var(--gold-ink)}
+  }
+  @media(max-width:600px){
+    .svc-grid,.team-grid,.experts-grid,.why-grid,.step1-detail,.pillars,.gov-grid,.ty-contacts,.statgrid,.client-hero-stats{grid-template-columns:1fr}
+    .client-hero{padding:32px 24px}
+  }
+
+.risk-flow .hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.risk-flow .hdr-eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-ink);font-family:'JetBrains Mono'}
+.risk-flow .acsep{font-weight:800;font-size:28px;display:flex;gap:4px}
+.risk-flow .row-wrap{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
+.risk-flow .row-wrap.rev{direction:rtl}.risk-flow .row-wrap.rev>*{direction:ltr}
+.risk-flow .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.risk-flow .card.b{border-top:3px solid var(--teal)}
+.risk-flow .card.t{border-top:3px solid var(--accent)}
+.risk-flow .card.final{border-top:3px solid var(--ink)}
+.risk-flow .step-num{font-family:'Poppins';font-weight:800;color:var(--accent);margin-bottom:8px}
+.risk-flow .card-title{font-weight:700;margin-bottom:8px}
+.risk-flow .card-desc{font-size:13px;color:var(--muted)}
+.risk-flow .arr-h,.risk-flow .vc-r{display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold-ink)}
+.risk-flow .vc-row{display:grid;grid-template-columns:1fr 1fr 1fr;padding:12px 0}.risk-flow .vc-r{grid-column:2;justify-self:center}
+.risk-flow .outcome{margin-top:18px;text-align:center;font-weight:600;color:var(--gold-ink)}
+@media(max-width:960px){.risk-flow .row-wrap{grid-template-columns:1fr}.risk-flow .row-wrap.rev{direction:ltr}}
+
+
+.risk-samples{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.risk-sample-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.risk-sample-card img{width:100%;max-height:260px;height:auto;object-fit:contain;object-position:center;border-radius:10px;display:block;background:#fff}
+.risk-sample-title{font-family:'Poppins';font-size:14px;font-weight:600;margin:10px 0 4px}
+.risk-sample-desc{font-size:12px;color:var(--muted)}
+@media(max-width:960px){.risk-samples{grid-template-columns:1fr}}
+
+
+.reporting-pack{margin-top:28px}
+.rp-top{max-width:520px;margin:0 auto;background:linear-gradient(135deg,#143075,#1C3A82);color:#fff;border-radius:18px;padding:24px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.rp-top h3{margin:0;font-size:28px}
+.rp-arrow{text-align:center;font-size:28px;color:#8A6500;margin:10px 0}
+.rp-summary{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;font-weight:700}
+.rp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.rp-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 20px rgba(0,0,0,.05);position:relative}
+.rp-num{width:42px;height:42px;border-radius:12px;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.rp-card h4{font-size:18px;margin-bottom:10px}
+.rp-card p{font-size:13px;color:var(--muted)}
+@media(max-width:960px){.rp-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+
+<!-- ======== PASSWORD GATE ======== -->
+<div id="pwd-gate">
+  <div id="pwd-box">
+    <div id="pwd-logo">PKC Management Consulting</div>
+    <div id="pwd-sub">CONFIDENTIAL · ENTER ACCESS CODE</div>
+    <input id="pwd-input" type="password" placeholder="Password" autocomplete="off"
+           onkeydown="if(event.key==='Enter')checkPwd()">
+    <button id="pwd-btn" onclick="checkPwd()">Unlock Proposal</button>
+    <div id="pwd-err"></div>
+  </div>
+</div>
+<script>
+(function(){
+  function checkPwd(){
+    var v = document.getElementById('pwd-input').value;
+    var inp = document.getElementById('pwd-input');
+    var err = document.getElementById('pwd-err');
+    if(v === 'Pkc@1234'){
+      document.getElementById('pwd-gate').style.display='none';
+      document.body.style.overflow='';
+      err.textContent='';
+    } else {
+      inp.classList.add('error');
+      err.textContent='Incorrect password. Please try again.';
+      setTimeout(function(){ inp.classList.remove('error'); }, 400);
+      inp.value='';
+      inp.focus();
+    }
+  }
+  window.checkPwd = checkPwd;
+  document.addEventListener('DOMContentLoaded', function(){
+    document.body.style.overflow='hidden';
+    setTimeout(function(){ document.getElementById('pwd-input').focus(); }, 100);
+  });
+})();
+</script>
+
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <img alt="PKC Logo" src="https://drive.google.com/uc?export=view&id=1i9DM4-imROsROM5l2aYyif26b6XdDKiU" style="height:42px">
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-t="aboutus">About Us</button>
+      <button class="tab-btn" data-t="aboutclient">About Client</button>
+      <button class="tab-btn" data-t="methodology">Approach & Samples</button>
+      <button class="tab-btn" data-t="scope">Scope of Work</button>
+      <button class="tab-btn" data-t="whypkc">Why PKC</button>
+      <button class="tab-btn" data-t="engagement">Engagement</button>
+      <button class="tab-btn" data-t="thankyou">Thank You</button>
+    </div>
+    <span class="nav-tag">Dr. Agarwal's Eye Hospital</span>
+    <button class="menu-toggle" id="menu">Menu</button>
+  </div>
+</nav>
+
+<!-- ===================== ABOUT US ===================== -->
+<div class="panel active" id="aboutus">
+  <div class="hero">
+    <div class="wrap">
+      <h1>About PKC</h1>
+<h2 <span class="em"> Tax | Audit | Consulting </span> </h2>
+ 
+      <p class="sub">India's trusted partner for tax, audit, and management consulting, powering rapidly growing enterprises with intelligence-led assurance.</p>
+      <div class="hero-meta">
+        <div><div class="k">Prepared for</div><div class="v">Dr. Agarwal's Eye Hospital Group</div></div>
+        <div><div class="k">Prepared by</div><div class="v">PKC </div></div>
+        <div><div class="k">Engagement</div><div class="v">Internal Audit</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap stagger">
+      <div class="eyebrow d1">Who we are</div>
+      <h2 class="big d1" style="max-width:780px">A trusted firm for <em style="color:var(--gold-ink);font-style:normal">rapidly growing enterprises</em>.</h2>
+      <p class="lede d2">For over three decades, PKC has partnered with businesses across India to deliver intelligent tax advisory, risk-based audit, and transformative management consulting backed by a bench of 200+ professionals and 16 board-level experts.</p>
+      <div class="statgrid d3" style="margin-top:36px">
+        <div class="stat"><div class="n">37<span>+</span></div><div class="l">Years of trusted client partnerships across sectors</div></div>
+        <div class="stat"><div class="n">200<span>+</span></div><div class="l">Consultants across tax, audit & management consulting</div></div>
+        <div class="stat"><div class="n">16</div><div class="l">Board of Experts spanning industries & functions</div></div>
+        <div class="stat"><div class="n">1500<span>+</span></div><div class="l">Clients served across India</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--paper-2);padding-top:56px;padding-bottom:56px">
+    <div class="wrap stagger">
+      <div class="eyebrow d1">What we do</div>
+      <h2 class="big d1" style="max-width:700px">A comprehensive service portfolio across four practices.</h2>
+      <p class="lede d2">From Audit to Business Process Automation, our integrated capabilities mean we understand your business not just the slice we are asked to review.</p>
+      <div class="svc-grid d3" style="margin-top:34px">
+        <div class="svc">
+          <h4>Audit & Assurance</h4>
+          <ul>
+            <li>Internal Audit</li>
+            <li>Governance, Risk & Compliance (GRC)</li>
+            <li>IFC / RCM Development</li>
+            <li>Process Audit</li>
+            <li>Financial Audit</li>
+            <li>Outsourced CFO Services</li>
+          </ul>
+        </div>
+        <div class="svc">
+          <h4>Tax Advisory</h4>
+          <ul>
+            <li>Income Tax Advisory</li>
+            <li>GST Advisory</li>
+            <li>Tax Litigation</li>
+            <li>Transaction Advisory</li>
+          </ul>
+        </div>
+        <div class="svc">
+          <h4>Management Consulting</h4>
+          <ul>
+            <li>Business Process Re-engineering</li>
+            <li>Business Process Automation</li>
+            <li>Software Implementation</li>
+            <li>SOP & Process Mapping</li>
+            <li>Business Excellence</li>
+          </ul>
+        </div>
+        <div class="svc">
+          <h4>Accounting Solutions</h4>
+          <ul>
+            <li>Accounting / Book Keeping</li>
+            <li>Tax Return Preparation</li>
+            <li>Company Incorporation</li>
+            <li>Accounts Cleanup or Restructuring</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stagger">
+      <div class="eyebrow d1">Our partners</div>
+
+      <div class="team-grid d3" style="margin-top:30px">
+        <div class="tmember">
+          <div class="role">Founding Partner</div>
+          <h4>CA Prakash Kochar</h4>
+          <p>Expert in Tax, Audit & IT scrutiny with 37+ years' experience.</p>
+        </div>
+        <div class="tmember">
+          <div class="role">Partner</div>
+          <h4>CA Prashant Bothra</h4>
+          <p>Expert in Internal Audit, Risk Advisory, and Business Controls. Founder & MD, Fhero Accounting Solutions and SFG Manufacturing Company.</p>
+        </div>
+        <div class="tmember">
+          <div class="role">Partner</div>
+          <h4>CA Swetha Kochar</h4>
+          <p>Expert in strategy, ops & org design; CA Final AIR 13.</p>
+        </div>
+        <div class="tmember">
+          <div class="role">Partner</div>
+          <h4>Balaji Prasath M</h4>
+          <p>Process re-engineering specialist with 11+ yrs experience; Lean Six Sigma Black Belt & ERP expert</p>
+        </div>
+        <div class="tmember">
+          <div class="role">Partner</div>
+          <h4>CA Hrishikesh Wagh
+</h4>
+          <p>Expert in Ind AS, audits, and valuations; led statutory audits for listed MNCs; active ICAI speaker.</p>
+        </div>
+        <div class="tmember">
+          <div class="role">Partner</div>
+          <h4>CA Sudarshan Patki</h4>
+          <p>Expert in Ind AS, audits, and valuations; led statutory audits across sectors, including listed firms; ICAI speaker with deep auto ancillary insights.</p>
+        </div>
+        
+      </div>
+
+      <div class="eyebrow d4" style="margin-top:52px">Board of Experts</div>
+      <div class="experts-grid d4" style="margin-top:20px">
+        <div class="expert"><div class="domain">Healthcare</div><h5>Raghav Rao</h5></div>
+        <div class="expert"><div class="domain">Equipment Mfg & Energy</div><h5>Ashok Kumar P L</h5></div>
+        <div class="expert"><div class="domain">Manufacturing & Industry 4.0</div><h5>Ebenezer Nathaniel</h5></div>
+        <div class="expert"><div class="domain">Retail & E-Commerce</div><h5>Mithun Sacheti</h5></div>
+        <div class="expert"><div class="domain">Retail & E-Commerce</div><h5>Pratik Shah</h5></div>
+        <div class="expert"><div class="domain">Crypto & Blockchain</div><h5>Santhosh Palavesh</h5></div>
+        <div class="expert"><div class="domain">CFO, Capital Market & IFRS</div><h5>Vijay Kumar M P</h5></div>
+        <div class="expert"><div class="domain">Supply Chain & Project Mgmt</div><h5>Ramesh Krishnan</h5></div>
+        <div class="expert"><div class="domain">Pharma & Biotech</div><h5>Parameswaran A K</h5></div>
+        <div class="expert"><div class="domain">Human Resources</div><h5>Venkatanarayanan R</h5></div>
+        <div class="expert"><div class="domain">FMCG, Logistics & Hospitality</div><h5>Dorai Rajan S</h5></div>
+        <div class="expert"><div class="domain">Automotive & Lean Systems</div><h5>Balaseshan Rajaram</h5></div>
+        <div class="expert"><div class="domain">Lean Mgmt & Cottage Industry</div><h5>Rajasekharan V M</h5></div>
+        <div class="expert"><div class="domain">Aerospace, Defence & M&A</div><h5>Chandran Krishnan</h5></div>
+        <div class="expert"><div class="domain">Automotive & Oil & Gas</div><h5>Narasimhan R</h5></div>
+        <div class="expert"><div class="domain">Spinning Mills & Kaizen Costing</div><h5>Vetrivel Arumugam</h5></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--ink);padding:56px 0">
+    <div class="wrap stagger">
+      <div class="eyebrow d1" style="color:var(--accent)">Client speak</div>
+      <h2 class="big d1" style="color:var(--paper);max-width:700px">What our clients say about working with PKC.</h2>
+      <div class="testimonials d3" style="margin-top:30px">
+        <div class="tcard">
+          <p>PKC's expertise in Strategy consultancy & Process management was key to maximising the business benefits of our Advanced Eye care center. They have met our expectations and demonstrated excellent understanding of our business needs and most importantly, demonstrated workable and effective results.</p>
+          <div class="cite"><strong>Dr. Rani Menon</strong><span>Co-founder, Dr. Rani Menon's Eye Clinic</span></div>
+        </div>
+        <div class="tcard">
+          <p>We have been worked with PKC for over 15 years. Whether it is our Income Tax search, surveys, scrutiny, arranging large funding requirements, or internal audits, they have supported our growth from a single hospital to one of the largest hospital chains in Tamil Nadu today. Their knowledge and attention to detail can only be described as excellent.</p>
+          <div class="cite"><strong>Dr. Geetha Haripriya</strong><span>Director, Prashanth Hospitals</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ABOUT CLIENT ===================== -->
+<div class="panel" id="aboutclient">
+  <div class="hero">
+    <div class="wrap">
+      <h1>About<br><span class="em">Dr Agarwal's Eye Hospital</span></h1>
+      <p class="sub">65+ years of
+ophthalmic
+excellence, From a single flagship center in Chennai to India's premier globally recognised eye care network Dr. Agarwal's Eye Hospital is a legacy of vision, innovation, and impact.</p>
+      <div class="hero-meta">
+        <div><div class="k">Founded</div><div class="v">1957</div></div>
+        <div><div class="k">Branches</div><div class="v">Around 300 Globally</div></div>
+<div><div class="k">Specialist</div><div class="v">800+ Opthalmologists</div></div>
+        <div><div class="k">Operating across</div><div class="v">80+ Cities </div></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap stagger">
+      <div class="eyebrow d1">Company overview</div>
+      <h2 class="big d1" style="max-width:780px">India's premier eye care network, driven by a <em style="color:var(--gold-ink);font-style:normal">patient-first</em> philosophy.</h2>
+      <p class="lede d2">Founded in 1957 by Padma Bhushan recipient Dr. Jaiveer Agarwal and Dr. Tahira Agarwal, the institution is a pioneer in ethical clinical practices, groundbreaking surgical innovations, and accessible vision care for over six decades.</p>
+
+      </div>
+  </section>
+
+  <section style="background:var(--paper-2);padding-top:56px;padding-bottom:56px">
+    <div class="wrap stagger">
+      <div class="eyebrow d1">Category of centers</div>
+      <h2 class="big d1" style="max-width:720px">Five tiers of specialization.</h2> 
+      <div style="margin-top:30px">
+        <!-- First Row: 3 columns -->
+        <div class="pillars d3" style="margin-top:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+          <div class="pillar" style="border-top-color:var(--teal)">
+            <div class="badge" style="background:var(--teal-soft);color:var(--teal)">Eye Clinics</div>
+            <p>Primarily consultation and optical centers which also facilitate online consultations. These largely function as referral centers for surgeries.</p>
+          </div>
+          <div class="pillar" style="border-top-color:var(--teal)">
+            <div class="badge" style="background:var(--teal-soft);color:var(--teal)">Primary Care Centers</div>
+                     <p>Similar to Eye Clinics but additionally equipped with basic diagnostic facilities. These centers may be upgraded into surgical centers in the future.</p>
+          </div>
+          <div class="pillar" style="border-top-color:var(--teal)">
+            <div class="badge" style="background:var(--teal-soft);color:var(--teal)">Secondary Care Centers</div>
+                     <p>Cataract hubs with pharmacy, optical, diagnostic work-up and surgical facilities.</p>
+          </div>
+        </div>
+        <!-- Second Row: 2 columns, centered -->
+        <div class="pillars d3" style="margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:calc(66.666% - 11px);margin-left:auto;margin-right:auto">
+          <div class="pillar" style="border-top-color:var(--accent)">
+            <div class="badge" style="background:var(--accent-soft);color:var(--gold-ink)">Secondary Plus Centers</div>
+           
+            <p>Secondary Care Centers with additional retina services and enhanced diagnostic capabilities.</p>
+          </div>
+          <div class="pillar" style="border-top-color:var(--accent)">
+            <div class="badge" style="background:var(--accent-soft);color:var(--gold-ink)">Tertiary Care Centers</div>
+            <p>Comprehensive centers offering Secondary Plus services along with refractive surgery facilities and advanced clinical programs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap stagger">
+      <div class="eyebrow d1">Why this engagement matters</div>
+      <h2 class="big d1" style="max-width:760px">At this scale, the stakes of process risk are <em style="color:var(--gold-ink);font-style:normal">significant</em>.</h2>
+      <p class="lede d2">With 300+ hospitals and clinics, 2,500+ doctors, millions of patient interactions annually even small process gaps compound across the network. PKC is structured to operate at this scale.</p>
+  </section>
+</div>
+
+<!-- ===================== Approach & Samples ===================== -->
+<div class="panel" id="methodology">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Approach<br><span class="em">& Samples.</span></h1>
+      <p class="sub">Our approach transforms operational and financial data into risk-focused audit priorities, ensuring meaningful coverage and evidence-based findings.</p>
+    </div>
+  </div>
+
+  <section style="background:var(--paper-2);padding-top:56px;padding-bottom:56px">
+    <div class="wrap stagger">
+      <h2 class="big d1" style="max-width:780px">Analytical engine - <em style="color:var(--gold-ink);font-style:normal">Risk Identification & Sampling</em>.</h2>
+    
+  
+
+<div class="risk-flow d3" style="margin-top:30px">
+<div class="eyebrow" style="margin-top:52px">Risk Identification Approach</div>
+<div class="row-wrap">
+  <div class="card final"><div class="step-num">01</div><div class="card-title">Process &amp; Transaction Understanding</div><div class="card-desc">Map key financial processes - Revenue, Inventory, Procurement, Insurance, Cash &amp; Payroll to establish the audit baseline</div></div>
+  <div class="arr-h">→</div>
+  <div class="card t"><div class="step-num">02</div><div class="card-title">Data Collection &amp; Exception Review</div><div class="card-desc">Analyse transaction data, MIS &amp; branch reports to flag revenue leakages, inventory variances, high-cash transactions &amp; abnormal expenditure</div></div>
+  <div class="arr-h">→</div>
+  <div class="card final"><div class="step-num">03</div><div class="card-title">Risk Prioritisation</div><div class="card-desc">Rank risk areas by financial impact, frequency &amp; control weakness.</div></div>
+</div>
+
+<div class="vc-row"><div></div><div></div><div class="vc-r" style="grid-column:3;">↓</div></div>
+
+<div class="row-wrap">
+  <div class="card t"><div class="step-num">06</div><div class="card-title">Finalization of Audit Plan</div><div class="card-desc">Risk-ranked priorities integrated with materiality thresholds producing a focused, coverage-optimised audit programme across all branches</div></div>
+  <div class="arr-h">←</div>
+  <div class="card final"><div class="step-num">05</div><div class="card-title">Analytical Comparison &amp; Prioritisation</div><div class="card-desc">Cross-branch comparison identifies unusual movements &amp; deviations - quantitative &amp; qualitative materiality streams converge into ranked audit areas</div></div>
+  <div class="arr-h">←</div>
+  <div class="card t"><div class="step-num">04</div><div class="card-title">Materiality Assessment</div><div class="card-desc">High-value transactions, large expenditure heads &amp; balance sheet exposures assessed alongside regulatory exposure, reputation impact &amp; process complexity</div></div>
+</div>
+
+<div class="outcome">Outcome: Risk-ranked audit programme · Materiality-adjusted · Focused branch review coverage</div>
+
+<div class="eyebrow" style="margin-top:52px">Sampling</div>
+
+<div class="risk-samples">
+  <div class="risk-sample-card">
+    <div class="sample-label">Sample population</div>
+    <img src="https://drive.google.com/thumbnail?id=1wGakUS4aO5CHpj5U_1kXGtOIrRpdAkBR&sz=w2000" alt="Sample Population" style="width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 16px rgba(15,42,107,.10);" />
+    <div class="risk-sample-desc">Transaction-level risk tagging and audit population review. Risk attributes assigned based on transactional characteristics. Population segmented by risk profile and business process.</div>
+  </div>
+  <div class="risk-sample-card">
+    <div class="sample-label">Anomaly detection</div>
+    <img src="https://drive.google.com/thumbnail?id=1GBZIGmOmZmnAXhduT7zzwYGrL1ZRQtUj&sz=w2000" alt="Anomaly Detection" style="width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 16px rgba(15,42,107,.10);" />
+    <div class="risk-sample-desc">On the population macros are run and anomalies are identified. Statistical and rule-based checks applied across all transactions. Outliers and exceptions flagged for further investigation.</div>
+  </div>
+  <div class="risk-sample-card">
+    <div class="sample-label">Analytical Bucketing</div>
+    <img src="https://drive.google.com/thumbnail?id=16J0RI_xjdXBOaGve4HtUhbfykvtp29wj&sz=w2000" alt="Analytical Bucketing" style="width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 16px rgba(15,42,107,.10);" />
+    <div class="risk-sample-desc">Based on the risk, population is bucketed. Sample selected will represent the entire population.</div>
+  </div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section style="padding-top:56px;padding-bottom:56px">
+    <div class="wrap stagger">
+      <div class="eyebrow d1">Our output - real samples</div>	
+      <div class="samples-grid d3" style="margin-top:36px">
+        <div class="sample-card">
+          <div class="sample-label">Background & Audit Approach</div>
+          <img src="https://drive.google.com/thumbnail?id=1ApIbipvEX4tZZd-IPvJFNns04L_LfaO3&sz=w2000" alt="PKC Audit Report - Background and Audit Approach slide" style="width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 16px rgba(15,42,107,.10);" />
+        </div>
+ <div class="sample-card">
+          <div class="sample-label">Inventory Control Weaknesses</div>
+          <img src="https://drive.google.com/thumbnail?id=1VyydOT3tyx3NW_ZnIvOMJXPI3fWELvLc&sz=w2000" alt="PKC Audit Report - Sales Order Sequencing finding" style="width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 16px rgba(15,42,107,.10);" />
+        </div>
+       
+        <div class="sample-card">
+          <div class="sample-label">Data-backed Evidence</div>
+          <img src="https://drive.google.com/thumbnail?id=1DbAep2EjupsKwN1WkLEn_PDXFOACM3Id&sz=w2000" alt="PKC Audit Report - Effect of non-sequencing of orders diagram" style="width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 16px rgba(15,42,107,.10);" />
+        </div>
+
+       <div class="sample-card">
+<div class="sample-label">Purchase Requisition Governance Issues</div>
+  <img src="https://drive.google.com/thumbnail?id=15aPdOV8-QN1syqqP3WaFpH9EWP2ZSi8Z&sz=w2000" alt="Annexure Exception Analysis">
+  <div class="sample-desc"></div>
+</div>
+
+
+<div class="sample-card">
+<div class="sample-label">Root cause analysis</div>
+  <img src="https://drive.google.com/thumbnail?id=1cX9601mh2NN9k9wnQmALco2KBWrSQWm3&sz=w2000" alt="Annexure Compliance Review">
+  <div class="sample-desc"></div>
+</div>
+
+
+ <div class="sample-card">
+          <div class="sample-label">Pricing Control Weaknesses</div>
+          <img src="https://drive.google.com/thumbnail?id=1XoDCOBJpnDGSTzicCO2ESxUsmjH8uKeH&sz=w2000" alt="PKC Audit Report - Process Finding" style="width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 16px rgba(15,42,107,.10);" />
+        </div>
+
+<div class="sample-card">
+  <div class="sample-label">Compliance monitoring</div>
+  <img src="https://drive.google.com/uc?export=view&id=1i9DM4-imROsROM5l2aYyif26b6XdDKiU" alt="Compliance Tracker" style="width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 16px rgba(15,42,107,.10);" />
+</div>
+
+  </section>
+
+
+</div>
+
+<!-- ===================== SCOPE OF WORK ===================== -->
+<div class="panel" id="scope">
+  <div class="hero">
+    <div class="wrap">
+      <h1><span class="em">Scope of work</span></h1>
+      <p class="sub">A materiality-driven, dual-tier audit scope focusing on the branches, processes, and transactions that matter most designed specifically for the Dr. Agarwal's Eye Hospital network.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap stagger">
+      <div class="eyebrow d1">Audit coverage</div>
+      <h2 class="big d1" style="max-width:780px">Branch operations &amp; central HO - a complete coverage map.</h2>
+      <p class="lede d2">Our scope is driven by materiality, we focus audit effort on processes and branches where the financial, operational, and compliance risk is highest. The below coverage map reflects our risk-and-materiality-led approach across both tiers.</p>
+
+      <div class="scope-nav d3">
+        <button type="button" class="scope-tab active" data-s="branch">Branch Level</button>
+        <button type="button" class="scope-tab" data-s="ho">Central H.O.</button>
+      </div>
+
+      <div class="scope-content active" id="s-branch" style="display: block;">
+        <div class="scope-areas">
+          <div class="sarea"><h4>Patient Life Cycle Management</h4><ul><li>Review patient registration, consultation, diagnostics and discharge journey for process adherence.</li><li>Verify patient master accuracy and prevention of duplicate records.</li><li>Assess patient grievance handling and closure controls.</li><li>Review service delivery turnaround times and operational compliance.</li><li>Validate referral tracking and inter-department handoff controls.</li></ul></div>
+          <div class="sarea"><h4>Tariff &amp; Pricing</h4><ul><li>Verify approved tariff master implementation.</li><li>Review pricing revisions and approval controls.</li><li>Assess discount and concession governance.</li><li>Identify unauthorized pricing overrides.</li><li>Validate consistency of tariffs applied across patient categories and insurance schemes.</li></ul></div>
+          <div class="sarea"><h4>Billing – OPD &amp; IPD</h4><ul><li>Verify completeness and accuracy of billing.</li><li>Review package billing and adjustment controls.</li><li>Assess unbilled revenue leakage risks.</li><li>Validate billing-to-service linkage.</li><li>Review credit note issuance and approval controls.</li><li>Assess advance collection and adjustment governance.</li></ul></div>
+          <div class="sarea"><h4>Collections (Branch Cash Office)</h4><ul><li>Review daily collections and banking controls.</li><li>Assess refund, cancellation and reversal approvals.</li><li>Verify cash reconciliation processes.</li><li>Review petty cash governance.</li><li>Validate payment mode-wise reconciliation - cash, card, UPI and wallet.</li></ul></div>
+          <div class="sarea"><h4>Insurance, TPA &amp; Cashless Claims</h4><ul><li>Verify pre-authorisations and claim documentation.</li><li>Review claim submission timelines.</li><li>Assess rejection and deduction management.</li><li>Review outstanding claim follow-ups.</li><li>Validate reconciliation between HIS billing and claim amounts submitted.</li></ul></div>
+          <div class="sarea"><h4>Optical Operations (Branch)</h4><ul><li>Review optical sales and prescription linkage.</li><li>Assess inventory controls over frames and lenses.</li><li>Verify stock movement and shrinkage controls.</li><li>Review pricing and margin realization.</li><li>Assess trial and demo stock governance and write-off controls.</li></ul></div>
+          <div class="sarea"><h4>Pharmacy Operations (Branch)</h4><ul><li>Verify dispensing against prescriptions.</li><li>Assess expiry and FEFO compliance.</li><li>Review controlled drug management.</li><li>Validate inventory and return controls.</li><li>Review supplier return and credit note processes.</li></ul></div>
+          <div class="sarea"><h4>Contact Lens Operations</h4><ul><li>Verify contact lens dispensing against valid prescriptions and clinical records.</li><li>Assess stock controls over contact lens inventory - trial, stock and consignment.</li><li>Review expiry monitoring and FEFO compliance for lens stock.</li><li>Validate pricing, billing linkage and margin realization.</li><li>Assess shrinkage, write-off and return-to-vendor controls.</li></ul></div>
+          <div class="sarea"><h4>IOL &amp; High-Value Injections</h4><ul><li>Trace utilization from receipt to patient administration.</li><li>Verify billing and clinical record linkage.</li><li>Assess consignment stock controls.</li><li>Review wastage and variance reporting.</li><li>Validate indent and procurement governance for high-value items.</li></ul></div>
+          <div class="sarea"><h4>Branch Stationery &amp; Lab Consumables</h4><ul><li>Review indenting, approval and receipt controls for stationery and lab consumables.</li><li>Assess stock maintenance and physical verification processes.</li><li>Verify consumption patterns against patient volumes for reasonableness.</li><li>Review vendor management and rate contract compliance.</li><li>Assess wastage tracking and disposal controls.</li></ul></div>
+          <div class="sarea"><h4>Surgery Management</h4><ul><li>Verify surgical case scheduling, consent documentation and pre-operative compliance.</li><li>Assess OT utilisation, turnaround and downtime reporting.</li><li>Review surgical implant and consumable linkage to patient billing.</li><li>Validate surgeon and anaesthesia fee processing controls.</li><li>Review post-operative documentation and complication reporting.</li></ul></div>
+          <div class="sarea"><h4>Bio-Medical Waste (BMW) Management</h4><ul><li>Verify compliance with BMW segregation, labelling and storage protocols.</li><li>Review authorised collection and disposal agency agreements and records.</li><li>Assess manifest documentation and trip-sheet reconciliation.</li><li>Validate staff training records and PPE compliance for BMW handling.</li><li>Review regulatory reporting and CPCB/SPCB compliance status.</li></ul></div>
+          <div class="sarea"><h4>Branch Administration</h4><ul><li>Review housekeeping, security and facility management vendor performance and billing.</li><li>Assess utility consumption - power, water and telecommunications against benchmarks.</li><li>Verify asset register accuracy, tagging and physical verification.</li><li>Review AMC and repair expenditure approval and vendor controls.</li><li>Assess branch-level capex and minor works governance.</li></ul></div>
+          <div class="sarea"><h4>Branch Marketing &amp; Business Development</h4><ul><li>Review local marketing and outreach spend against sanctioned budgets and approvals.</li><li>Assess doctor referral programme governance and payment controls.</li><li>Verify camp and community outreach activity documentation and cost reporting.</li><li>Review patient acquisition channel tracking and conversion reporting.</li><li>Assess gifting, sponsorship and promotional expenditure controls.</li></ul></div>
+        </div>
+      </div>
+
+      <div class="scope-content" id="s-ho" style="display: none;">
+        <div class="scope-areas">
+<div class="sarea"><h4>Revenue &amp; Receivables (Corporate)</h4><ul><li>Revenue recognition review.</li><li>Receivables ageing and recovery assessment.</li><li>Discount and collection analytics.</li><li>Corporate and TPA receivable governance.</li><li>ERP-HIS reconciliation review.</li></ul></div>
+<div class="sarea"><h4>Procurement, Inventory, COGS &amp; Vendor Payments</h4><ul><li>Procurement governance review.</li><li>Vendor onboarding controls.</li><li>Inventory valuation and COGS review.</li><li>Payment control assessment.</li><li>MSME compliance review.</li></ul></div>
+<div class="sarea"><h4>Finance &amp; Accounts</h4><ul><li>Month-end closure review.</li><li>Journal and reconciliation controls.</li><li>Accounting standards compliance.</li><li>Treasury governance.</li><li>Financial reporting controls.</li></ul></div>
+<div class="sarea"><h4>Payroll &amp; HR</h4><ul><li>Payroll accuracy review.</li><li>Employee master controls.</li><li>Statutory compliance review.</li><li>Attendance and leave controls.</li><li>Ghost employee checks.</li></ul></div>
+<div class="sarea"><h4>Projects &amp; Properties</h4><ul><li>Capex governance.</li><li>Project monitoring controls.</li><li>Lease and property documentation review.</li><li>Contractor payment verification.</li><li>Asset capitalization review.</li></ul></div>
+<div class="sarea"><h4>Marketing</h4><ul><li>Marketing spend governance.</li><li>Campaign ROI monitoring.</li><li>Agency management controls.</li><li>Outreach and referral governance.</li><li>Regulatory compliance checks.</li></ul></div>
+<div class="sarea"><h4>Administrative Expenses</h4><ul><li>Expense approval controls.</li><li>Budget adherence review.</li><li>Reimbursement verification.</li><li>Spend analytics.</li><li>Cost optimization assessment.</li></ul></div>
+<div class="sarea"><h4>IT &amp; Systems</h4><ul><li>User access reviews.</li><li>Cybersecurity assessment.</li><li>Backup and DR controls.</li><li>Change management review.</li><li>System integration controls.</li><li>Data privacy compliance.</li></ul></div>
+<div class="sarea"><h4>Clinical Governance &amp; Quality</h4><ul><li>Clinical governance review.</li><li>NABH compliance assessment.</li><li>Incident management review.</li><li>Patient safety monitoring.</li><li>Quality KPI governance.</li></ul></div>
+<div class="sarea"><h4>Risk, Compliance, Legal &amp; Secretarial</h4><ul><li>Enterprise risk management review.</li><li>Regulatory compliance assessment.</li><li>Litigation and contract governance.</li><li>Secretarial compliance review.</li><li>Whistleblower and ethics framework review.</li><li>Audit Committee reporting governance.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== WHY PKC ===================== -->
+<div class="panel" id="whypkc">
+  <div class="hero">
+    <div class="wrap">
+<h1><span class="em">Why PKC</span></h1>  
+      <p class="sub">Not just compliance. Not just findings. A partner model built around closing gaps, building capability, and delivering governance your board can rely on.</p>
+    </div>
+  </div>
+
+  <!-- SCALE FRAMEWORK -->
+  <section>
+    <div class="wrap stagger">
+      <div class="eyebrow d1">Our Framework</div>
+      <h2 class="big d1" style="max-width:780px">The <em style="color:var(--gold-ink);font-style:normal">SCALE</em> Framework.</h2>
+      <p class="lede d2">Our structured Framework is anchored on five pillars that collectively drive sustainable value from strategic alignment to governance assurance.</p>
+
+      <div class="scale-framework d3" style="margin-top:40px">
+        <!-- S -->
+        <div class="scale-item">
+          <div class="scale-letter">S</div>
+          <div class="scale-body">
+            <div class="scale-label">Strategy</div>
+            <p class="scale-desc">Alignment with business goals and customer experience ensuring audit priorities mirror what matters most to the organisation's growth trajectory.</p>
+          </div>
+        </div>
+        <!-- C -->
+        <div class="scale-item">
+          <div class="scale-letter">C</div>
+          <div class="scale-body">
+            <div class="scale-label">Cost</div>
+            <p class="scale-desc">Operational and resource optimisation identifying inefficiencies, leakages, and redundancies that erode margin and operational performance.</p>
+          </div>
+        </div>
+        <!-- A -->
+        <div class="scale-item">
+          <div class="scale-letter">A</div>
+          <div class="scale-body">
+            <div class="scale-label">Accelerate</div>
+            <p class="scale-desc">Improve speed, responsiveness, and customer experience streamlining workflows and processes to deliver faster, more consistent service outcomes.</p>
+          </div>
+        </div>
+        <!-- L -->
+        <div class="scale-item">
+          <div class="scale-letter">L</div>
+          <div class="scale-body">
+            <div class="scale-label">Leverage</div>
+            <p class="scale-desc">Use technology, automation, and data effectively harnessing proprietary audit tools and analytics to deepen insight and sharpen audit precision.</p>
+          </div>
+        </div>
+        <!-- E -->
+        <div class="scale-item">
+          <div class="scale-letter scale-letter-last">E</div>
+          <div class="scale-body">
+            <div class="scale-label">Ensure</div>
+            <p class="scale-desc">Establish governance, controls, compliance, and performance monitoring embedding a culture of accountability and structured oversight across the organisation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY PKC — KEY DIFFERENTIATORS -->
+  <section style="background:var(--paper-2);padding-top:56px;padding-bottom:56px">
+    <div class="wrap stagger">
+      <div class="eyebrow d1">Our Capabilities</div>
+      <h2 class="big d1" style="max-width:780px">Audit capabilities focused on depth, insight,<em style="color:var(--gold-ink);font-style:normal"> and sustainable impact</em></h2>
+
+      <div class="diff-grid d3" style="margin-top:36px">
+
+        <!-- Point 1 — Partner Mindset: handshake / two people -->
+        <div class="diff-card">
+          <div class="diff-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F2BE2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+              <path d="M15 12c2.5 0 4-1.5 4-3.5S17.5 5 15 5c-1.2 0-2.3.5-3 1.3C11.3 5.5 10.2 5 9 5 6.5 5 5 6.5 5 8.5S6.5 12 9 12"/>
+              <path d="M3 21v-1a7 7 0 0 1 7-7h4a7 7 0 0 1 7 7v1"/>
+              <path d="M9 12h6"/>
+            </svg>
+          </div>
+          <h4 class="diff-title">Partner Mindset</h4>
+          <p class="diff-body">We work as your partners, aligned with your goals, ensuring transparency, collaboration, and long-term value - not just a periodic compliance exercise.</p>
+        </div>
+
+        <!-- Point 2 — Operations + Finance: chart + cog -->
+        <div class="diff-card">
+          <div class="diff-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F2BE2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+              <rect x="2" y="14" width="4" height="7" rx="1"/>
+              <rect x="9" y="9" width="4" height="12" rx="1"/>
+              <rect x="16" y="4" width="4" height="17" rx="1"/>
+              <path d="M4 10l4-4 4 3 4-5"/>
+            </svg>
+          </div>
+          <h4 class="diff-title">Operations + Finance Expertise</h4>
+          <p class="diff-body">Our team combines operational excellence with financial control expertise to provide a holistic audit perspective that addresses both process and financial risk in equal measure.</p>
+        </div>
+
+        <!-- Point 3 — AI & Data Analytics: circuit / brain node -->
+        <div class="diff-card">
+          <div class="diff-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F2BE2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+              <circle cx="12" cy="12" r="3"/>
+              <circle cx="4" cy="6" r="2"/>
+              <circle cx="20" cy="6" r="2"/>
+              <circle cx="4" cy="18" r="2"/>
+              <circle cx="20" cy="18" r="2"/>
+              <path d="M6 6l4 4M14 14l4 4M18 6l-4 4M10 14l-4 4"/>
+              <path d="M12 9V4M12 15v5M9 12H4M15 12h5"/>
+            </svg>
+          </div>
+          <h4 class="diff-title">AI, Data Analytics & Technology-Agnostic Approach</h4>
+          <p class="diff-body">Leveraging AI, data analytics, and a technology-agnostic methodology to identify risks, uncover insights, and drive business-focused outcomes across any system or platform.</p>
+        </div>
+
+        <!-- Point 4 — Implementation-Focused: checklist with tick -->
+        <div class="diff-card">
+          <div class="diff-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F2BE2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <h4 class="diff-title">Implementation-Focused Recommendations</h4>
+          <p class="diff-body">Delivering practical, actionable recommendations with clear ownership and accountability to drive measurable and lasting impact - every finding paired with a path to closure.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<style>
+/* SCALE FRAMEWORK */
+.scale-framework{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.scale-item{display:grid;grid-template-columns:80px 1fr;gap:0;border-bottom:1px solid var(--line);align-items:stretch}
+.scale-item:last-child{border-bottom:none}
+.scale-letter{font-family:'Poppins';font-weight:800;font-size:48px;color:var(--accent);background:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px 0;line-height:1;letter-spacing:-.02em}
+.scale-letter-last{color:var(--accent)}
+.scale-body{padding:24px 30px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.scale-label{font-family:'Poppins';font-weight:700;font-size:18px;color:var(--ink);letter-spacing:-.01em}
+.scale-desc{font-size:14px;color:var(--muted);line-height:1.65;max-width:760px}
+
+/* DIFFERENTIATORS GRID */
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.diff-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;border-left:4px solid var(--accent);display:flex;flex-direction:column;gap:10px}
+.diff-icon{width:52px;height:52px;border-radius:14px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-bottom:4px}
+.diff-title{font-family:'Poppins';font-size:17px;font-weight:700;color:var(--ink);line-height:1.2;margin:0}
+.diff-body{font-size:13.5px;color:var(--muted);line-height:1.68;margin:0}
+@media(max-width:768px){.diff-grid{grid-template-columns:1fr}.diff-card-wide{grid-column:span 1}.scale-letter{font-size:36px}}
+</style>
+
+<!-- ===================== ENGAGEMENT ===================== -->
+<div class="panel" id="engagement">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Engagement<br><span class="em">model.</span></h1>
+      <p class="sub">A structured, end-to-end audit visit designed to diagnose, align, and drive change - not just report. One focused visit.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap stagger">
+      <div class="eyebrow d1">Engagement Framework</div>
+      <div class="loop5 d3" style="margin-top:28px">
+        <div class="step5">
+          <div class="s">STAGE 01</div>
+          <h4>Diagnose</h4>
+          <p>Walkthroughs and testing alongside your process owners. We understand exactly what's happening and complete the audit fieldwork.</p>
+        </div>
+        <div class="step5">
+          <div class="s">STAGE 02</div>
+                 <h4>Data Collection</h4>
+          <p>Structured extraction and validation of transactional data, MIS reports, branch records, and exception logs to build an evidence base.</p>
+        </div>
+        <div class="step5">
+          <div class="s">STAGE 03</div>
+          <h4>Town Halls & Alignment</h4>
+          <p>We bring the team in, walk them through each issue and its root cause, and make sure everyone understands the "why" - no blame, no surprises.</p>
+        </div>
+        <div class="step5">
+          <div class="s">STAGE 04</div>
+                    <h4>Ownership & Accountability Established</h4>
+          <p>Responsible owners, corrective actions, and timelines identified to ensure systematic tracking and closure of audit observations.</p>
+        </div>
+        <div class="step5">
+          <div class="s">STAGE 05</div>
+          <h4>Report Submission</h4>
+          <p>Structured audit report with findings, root cause classification, risk ratings, and management action plan - Board-ready and actionable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--paper-2);padding-top:56px;padding-bottom:56px">
+    <div class="wrap stagger">
+      
+<div class="eyebrow d1">What you receive</div>
+
+<div class="rp-unified d3" style="margin-top:36px">
+
+  <!-- Report Header -->
+  <div class="rpu-header">
+    <div class="rpu-header-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#F2BE2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="26" height="26">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10 9 9 9 8 9"/>
+      </svg>
+    </div>
+    <div>
+      <div class="rpu-header-title">Quarterly Internal Audit Report</div>
+    </div>
+  </div>
+
+  <!-- Executive Summary Banner -->
+  <div class="rpu-banner">
+    <svg viewBox="0 0 20 20" fill="var(--accent)" width="16" height="16" style="flex-shrink:0;margin-top:1px"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.396 0 2.7.37 3.75 1.016A7.965 7.965 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg>
+    <span>Includes an <strong>Executive Summary & Key Audit Insights</strong> - a concise, board-ready opening that distils the quarter's most critical themes.</span>
+  </div>
+
+  <!-- Three components as sections of the same report -->
+  <div class="rpu-components">
+
+    <div class="rpu-component">
+      <div class="rpu-comp-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F2BE2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+          <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+        </svg>
+      </div>
+      <div class="rpu-comp-body">
+        <div class="rpu-comp-title">Audit Observation & Action Register</div>
+        <div class="rpu-comp-desc">Root causes, agreed actions, ownership, timelines and closure status of every audit observation - structured for tracking, not just reading.</div>
+      </div>
+    </div>
+
+    <div class="rpu-divider"></div>
+
+    <div class="rpu-component">
+      <div class="rpu-comp-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F2BE2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+        </svg>
+      </div>
+      <div class="rpu-comp-body">
+        <div class="rpu-comp-title">Recommendation Implementation Review</div>
+        <div class="rpu-comp-desc">Monitoring implementation progress, pending actions, management responses and accountability - so no finding is left without a closure path.</div>
+      </div>
+    </div>
+
+    <div class="rpu-divider"></div>
+
+    <div class="rpu-component">
+      <div class="rpu-comp-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F2BE2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+        </svg>
+      </div>
+      <div class="rpu-comp-body">
+        <div class="rpu-comp-title">Board & Audit Committee Reporting</div>
+        <div class="rpu-comp-desc">Executive-level summary of key findings, risk themes, implementation status and matters requiring immediate attention - designed for the boardroom.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+/* UNIFIED REPORT PACK */
+.rp-unified{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.rpu-header{background:var(--panel);padding:24px 30px;display:flex;align-items:center;gap:16px}
+.rpu-header-icon{width:48px;height:48px;border-radius:12px;background:rgba(242,190,44,.15);border:1px solid rgba(242,190,44,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rpu-header-label{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px;display:block}
+.rpu-header-title{font-family:'Poppins';font-weight:700;font-size:24px;color:#fff;letter-spacing:-.01em}
+.rpu-banner{background:var(--accent-soft);border-bottom:1px solid rgba(242,190,44,.25);padding:14px 30px;display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--gold-ink);line-height:1.55}
+.rpu-banner strong{font-weight:700;color:var(--ink)}
+.rpu-components{padding:0 30px}
+.rpu-component{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:22px 0;align-items:flex-start}
+.rpu-comp-icon{width:40px;height:40px;border-radius:10px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.rpu-comp-title{font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);margin-bottom:5px}
+.rpu-comp-desc{font-size:13.5px;color:var(--muted);line-height:1.65}
+.rpu-divider{height:1px;background:var(--line);margin:0 0 0 56px}
+
+  /* ======== PASSWORD GATE ======== */
+  #pwd-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(12, 28, 64, 0.97);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+  }
+  #pwd-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 48px 44px 40px;
+    width: 380px;
+    max-width: 94vw;
+    box-shadow: 0 24px 80px rgba(0,0,0,.45);
+    text-align: center;
+  }
+  #pwd-logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: #0c1c40;
+    letter-spacing: -.03em;
+    margin-bottom: 6px;
+  }
+  #pwd-sub {
+    font-size: 12.5px;
+    color: #8898aa;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: .04em;
+    margin-bottom: 28px;
+  }
+  #pwd-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid #d1d9e6;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: .08em;
+    outline: none;
+    transition: border-color .2s;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  #pwd-input:focus { border-color: #0c1c40; }
+  #pwd-input.error { border-color: #e53e3e; animation: shake .3s; }
+  #pwd-btn {
+    margin-top: 14px;
+    width: 100%;
+    padding: 13px;
+    background: #0c1c40;
+    color: #f2be2c;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .04em;
+    transition: background .2s;
+  }
+  #pwd-btn:hover { background: #1a3060; }
+  #pwd-err {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: #e53e3e;
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 18px;
+  }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-6px)}
+    75%{transform:translateX(6px)}
+  }
+
+</style>
+</div>
+</section>
+
+
+  <section>
+    <div class="wrap stagger">
+      <div class="eyebrow d1">Project governance</div>
+      <h2 class="big d1" style="max-width:720px">A structured, accountable governance model on both sides.</h2>
+      <p class="lede d2">Successful audit engagements depend on clear ownership and collaboration from both teams. Here's how we structure accountability for Dr. Agarwal's.</p>
+      <div class="gov-grid d3">
+        <div class="gov-side pkc">
+          <h4>PKC Team <span class="badge-tag">Our side</span></h4>
+          <div class="gov-roles">
+            <div class="gov-role">
+              <div class="num">1</div>
+              <div>
+                <h5>Leadership Team</h5>
+                <p>PKC leadership guides strategy, makes key decisions, and ensures goal alignment for the engagement. Your escalation point.</p>
+              </div>
+            </div>
+            <div class="gov-role">
+              <div class="num">2</div>
+              <div>
+                <h5>PMO Team</h5>
+                <p>Provides daily guidance to the on-ground team, closely overseeing project progress and quality at every stage.</p>
+              </div>
+            </div>
+            <div class="gov-role">
+              <div class="num">3</div>
+              <div>
+                <h5>Senior Associate & Associate</h5>
+                <p>The onsite execution team leads discussions and handles hands-on fieldwork at branch and HO locations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="gov-side client">
+          <h4>Client Team - Pre-requisite <span class="badge-tag">Your side</span></h4>
+          <div class="gov-roles">
+            <div class="gov-role">
+              <div class="num">1</div>
+              <div>
+                <h5>Leadership Team</h5>
+                <p>The client leadership team guides strategy, makes key decisions, and ensures goal alignment for project success.</p>
+              </div>
+            </div>
+            <div class="gov-role">
+              <div class="num">2</div>
+              <div>
+                <h5>Project Owner (SPOC)</h5>
+                <p>The Project Owner leads the engagement from the client side collaborates closely with PKC, resolves conflicts, and facilitates communication. The single point of contact for the PKC team.</p>
+              </div>
+            </div>
+            <div class="gov-role">
+              <div class="num">3</div>
+              <div>
+                <h5>Process Champions (per Vertical/Branch)</h5>
+                <p>Bridge goals between their area and the project. Bring domain expertise, align workflows, and drive execution success within their vertical - key to on-ground audit effectiveness.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     
+
+  </section>
+
+  <section class="invest-section">
+    <div class="wrap stagger">
+      <div class="eyebrow d1">Professional Fees</div>
+      <h2 class="big d1" style="max-width:780px">Investment for the Project</h2>
+      <p class="lede d2">Structured engagement fees across branch sizes and the Head Office - designed to reflect audit depth, effort, and team composition per location type.</p>
+
+      <div class="invest-table-wrap d3">
+        <table class="invest-table">
+          <thead>
+            <tr>
+              <th style="width:30%">Particulars</th>
+              <th style="width:70%">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="branch-type">Branch Audit</td>
+              <td class="fee-cell">
+                Rs. X per FY for 90 Branches<br>
+                <span style="font-size:12.5px;color:var(--muted)">(15–17 Large, 36–38 Medium, and 33–35 Small)</span><br>
+<span style="font-size:12.5px;color:var(--muted)">Additional branches beyond the 90-branch scope will be covered on a pro-rata fee basis.</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="branch-type">Corporate Head Office Audit</td>
+              <td class="fee-cell">Rs. X &nbsp;<em style="font-size:12.5px;color:var(--muted)">per FY</em></td>
+            </tr>
+            <tr style="background:var(--paper-2)">
+              <td class="branch-type" style="font-weight:700;color:var(--ink)">Total</td>
+              <td class="fee-cell" style="font-weight:700;color:var(--ink)">Rs. XX per FY</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Notes carried from scope -->
+        <div style="margin-top:18px;border-left:3px solid var(--accent);padding:14px 18px;background:var(--paper-2);border-radius:0 8px 8px 0;">
+          <p style="margin:0 0 8px;font-size:13px;color:var(--muted);font-family:'JetBrains Mono';letter-spacing:.03em;">
+            <span style="color:var(--gold-ink);font-weight:700;margin-right:6px;">*</span>
+            Applicable Taxes and Out-of-pocket (OPE) Expenses shall be charged over and above the quoted fees
+          </p>
+          <p style="margin:0;font-size:13px;color:var(--muted);font-family:'JetBrains Mono';letter-spacing:.03em;">
+            <span style="color:var(--gold-ink);font-weight:700;margin-right:6px;">*</span>
+            The above commercials are restricted to the scope of services pertaining to Dr. Agarwal's Eye Hospital and its parent company, Dr. Agarwal's Health Care Limited.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== THANK YOU ===================== -->
+<div class="panel" id="thankyou">
+  <div class="thankyou-wrap">
+    <div class="thankyou-inner">
+      <div class="eyebrow-ty">PKC · Internal Audit Proposal</div>
+      <h1>Thank<br><span class="em">You.</span></h1>
+      <p class="sub">We are grateful for the opportunity to present this proposal to Dr. Agarwal's Eye Hospital Group. We look forward to partnering with you in building a stronger, more resilient organisation.</p>
+      <div class="ty-divider"></div>
+      <p style="font-size:16px;color:#A0A8C0;font-style:italic;margin-bottom:36px">"Audit isn't just about compliance - it's a catalyst for performance."</p>
+      <div class="ty-contacts">
+        <div class="ty-contact">
+          <div class="lbl">Prepared by</div>
+          <div class="val">PKC<small>Tax | Audit | Consulting</small></div>
+        </div>
+        <div class="ty-contact">
+          <div class="lbl">Prepared for</div>
+          <div class="val">Dr. Agarwal's Eye Hospital Group<small>Internal Audit Proposal · FY 2026–27</small></div>
+        </div>
+        <div class="ty-contact">
+          <div class="lbl">Our commitment</div>
+          <div class="val">37+ Years · 1500+ Clients<small>200+ Consultants · 16 Board Experts</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>©2026 PKC. All rights reserved. &nbsp;·&nbsp; Tax | Audit | Consulting &nbsp;·&nbsp; Privileged & Confidential - Prepared for Dr. Agarwal's Eye Hospital Group</footer>
+
+<script>
+// Tab switching
+const tabs = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabs.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.t).classList.add('active');
+    document.getElementById('tabs').classList.remove('open');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// Mobile menu
+document.getElementById('menu').addEventListener('click', () => {
+  document.getElementById('tabs').classList.toggle('open');
+});
+
+// Scope sub-tabs
+const scopeTabs = document.querySelectorAll('.scope-tab');
+const scopeContents = document.querySelectorAll('.scope-content');
+
+function activateScopeTab(btn) {
+  if (!btn) return;
+  const dataS = btn.getAttribute('data-s');
+  if (!dataS) return;
+  scopeTabs.forEach(t => t.classList.remove('active'));
+  scopeContents.forEach(c => { 
+    c.classList.remove('active'); 
+    c.style.display = 'none'; 
+  });
+  btn.classList.add('active');
+  const target = document.getElementById('s-' + dataS);
+  if (target) { 
+    target.classList.add('active'); 
+    target.style.display = 'block'; 
+  }
+}
+
+// Init: activate first tab
+if (scopeTabs.length > 0) activateScopeTab(scopeTabs[0]);
+
+scopeTabs.forEach(btn => {
+  btn.addEventListener('click', () => activateScopeTab(btn));
+});
+</script>
+</body>
+</html>
